@@ -257,6 +257,22 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:3px sol
 .chordbtns svg{width:30px;height:38px}
 .sheet .row{margin-top:14px}
 .sheet .btn{font-size:18px;padding:10px 18px}
+.vnote{margin-top:16px;padding-top:12px;border-top:2px dashed #D9C6A2}
+.vlab{font:700 22px/1.2 Caveat,cursive;color:var(--maroon);margin:0 0 6px}
+.vrow{display:flex;align-items:center;gap:10px}
+.vplay{flex:none;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;background:var(--maroon);color:var(--cream);display:grid;place-items:center;box-shadow:0 4px 10px rgba(90,30,20,.28);transition:transform .15s}
+.vplay:active{transform:scale(.94)}
+.vplay svg{width:20px;height:20px;display:block}
+.vplay .ii,.vplay.on .ip{display:none}
+.vplay.on .ii{display:block}
+.vwave{position:relative;flex:1;height:42px;cursor:pointer;touch-action:manipulation}
+.vwave .vbase,.vwave .vfill{position:absolute;inset:0}
+.vwave svg{position:absolute;inset:0;width:100%;height:100%}
+.vwave .vbase{color:#D9C3A0}
+.vwave .vfill{color:var(--maroon);clip-path:inset(0 100% 0 0)}
+.vtime{flex:none;min-width:38px;text-align:right;font:400 16px/1 'DM Serif Display',serif;color:var(--teal);font-variant-numeric:tabular-nums}
+#ukeband.vplaying .ukepol{animation:vsway 2.14s ease-in-out infinite}
+@keyframes vsway{0%,100%{rotate:-3deg}50%{rotate:-1deg}}
 
 /* two homes, one song */
 #homes{position:relative;overflow:hidden;background:linear-gradient(90deg,#5E2443,#2F1B4C 45%,#241B4E 55%,#0E1C48);color:#FFF3D6;padding-bottom:0}
@@ -547,6 +563,14 @@ footer{text-align:center;font-size:13px;color:#8C6A45;padding:18px}
             <p>four chords and a lot of love</p>
             <div class="chordbtns" id="chordbtns"></div>
             <div class="row"><button class="btn" id="strum">Strum</button><button class="btn ghost" id="loop">▶ Play all four</button></div>
+            <div class="vnote">
+              <p class="vlab">♪ from my voice notes</p>
+              <div class="vrow">
+                <button class="vplay" id="vplay" aria-label="Play the voice note"><svg class="ip" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.8 L 17 10 L 5 17.2Z" fill="currentColor"/></svg><svg class="ii" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4.2" height="14" rx="1" fill="currentColor"/><rect x="11.8" y="3" width="4.2" height="14" rx="1" fill="currentColor"/></svg></button>
+                <div class="vwave" id="vwave" role="slider" aria-label="Voice note position" aria-valuemin="0" aria-valuemax="42" aria-valuenow="0" tabindex="0"><div class="vbase"><svg viewBox="0 0 112 40" preserveAspectRatio="none" aria-hidden="true"><g fill="currentColor"><rect x="0.4" y="2.0" width="1.2" height="36.0" rx=".6"/><rect x="2.4" y="9.0" width="1.2" height="21.9" rx=".6"/><rect x="4.4" y="16.0" width="1.2" height="7.9" rx=".6"/><rect x="6.4" y="6.2" width="1.2" height="27.6" rx=".6"/><rect x="8.4" y="5.6" width="1.2" height="28.8" rx=".6"/><rect x="10.4" y="12.2" width="1.2" height="15.5" rx=".6"/><rect x="12.4" y="9.0" width="1.2" height="22.0" rx=".6"/><rect x="14.4" y="8.1" width="1.2" height="23.9" rx=".6"/><rect x="16.4" y="9.3" width="1.2" height="21.4" rx=".6"/><rect x="18.4" y="9.2" width="1.2" height="21.5" rx=".6"/><rect x="20.4" y="5.7" width="1.2" height="28.6" rx=".6"/><rect x="22.4" y="13.4" width="1.2" height="13.2" rx=".6"/><rect x="24.4" y="18.5" width="1.2" height="3.0" rx=".6"/><rect x="26.4" y="17.2" width="1.2" height="5.6" rx=".6"/><rect x="28.4" y="4.4" width="1.2" height="31.1" rx=".6"/><rect x="30.4" y="7.6" width="1.2" height="24.7" rx=".6"/><rect x="32.4" y="6.9" width="1.2" height="26.3" rx=".6"/><rect x="34.4" y="7.5" width="1.2" height="25.0" rx=".6"/><rect x="36.4" y="12.5" width="1.2" height="15.1" rx=".6"/><rect x="38.4" y="13.2" width="1.2" height="13.6" rx=".6"/><rect x="40.4" y="9.1" width="1.2" height="21.8" rx=".6"/><rect x="42.4" y="12.9" width="1.2" height="14.1" rx=".6"/><rect x="44.4" y="8.7" width="1.2" height="22.6" rx=".6"/><rect x="46.4" y="4.8" width="1.2" height="30.4" rx=".6"/><rect x="48.4" y="10.2" width="1.2" height="19.6" rx=".6"/><rect x="50.4" y="10.5" width="1.2" height="19.1" rx=".6"/><rect x="52.4" y="17.2" width="1.2" height="5.6" rx=".6"/><rect x="54.4" y="18.5" width="1.2" height="3.0" rx=".6"/><rect x="56.4" y="18.5" width="1.2" height="3.0" rx=".6"/><rect x="58.4" y="6.8" width="1.2" height="26.3" rx=".6"/><rect x="60.4" y="8.2" width="1.2" height="23.7" rx=".6"/><rect x="62.4" y="14.9" width="1.2" height="10.3" rx=".6"/><rect x="64.4" y="6.4" width="1.2" height="27.2" rx=".6"/><rect x="66.4" y="6.1" width="1.2" height="27.8" rx=".6"/><rect x="68.4" y="9.3" width="1.2" height="21.3" rx=".6"/><rect x="70.4" y="8.3" width="1.2" height="23.4" rx=".6"/><rect x="72.4" y="10.2" width="1.2" height="19.7" rx=".6"/><rect x="74.4" y="7.8" width="1.2" height="24.4" rx=".6"/><rect x="76.4" y="13.0" width="1.2" height="14.0" rx=".6"/><rect x="78.4" y="10.9" width="1.2" height="18.2" rx=".6"/><rect x="80.4" y="15.1" width="1.2" height="9.9" rx=".6"/><rect x="82.4" y="18.5" width="1.2" height="3.0" rx=".6"/><rect x="84.4" y="10.5" width="1.2" height="19.1" rx=".6"/><rect x="86.4" y="3.7" width="1.2" height="32.6" rx=".6"/><rect x="88.4" y="8.7" width="1.2" height="22.6" rx=".6"/><rect x="90.4" y="5.2" width="1.2" height="29.5" rx=".6"/><rect x="92.4" y="6.6" width="1.2" height="26.7" rx=".6"/><rect x="94.4" y="8.5" width="1.2" height="23.0" rx=".6"/><rect x="96.4" y="16.5" width="1.2" height="7.1" rx=".6"/><rect x="98.4" y="9.7" width="1.2" height="20.5" rx=".6"/><rect x="100.4" y="8.3" width="1.2" height="23.4" rx=".6"/><rect x="102.4" y="10.2" width="1.2" height="19.5" rx=".6"/><rect x="104.4" y="4.9" width="1.2" height="30.1" rx=".6"/><rect x="106.4" y="8.3" width="1.2" height="23.4" rx=".6"/><rect x="108.4" y="11.6" width="1.2" height="16.7" rx=".6"/><rect x="110.4" y="18.5" width="1.2" height="3.0" rx=".6"/></g></svg></div><div class="vfill"><svg viewBox="0 0 112 40" preserveAspectRatio="none" aria-hidden="true"><g fill="currentColor"><rect x="0.4" y="2.0" width="1.2" height="36.0" rx=".6"/><rect x="2.4" y="9.0" width="1.2" height="21.9" rx=".6"/><rect x="4.4" y="16.0" width="1.2" height="7.9" rx=".6"/><rect x="6.4" y="6.2" width="1.2" height="27.6" rx=".6"/><rect x="8.4" y="5.6" width="1.2" height="28.8" rx=".6"/><rect x="10.4" y="12.2" width="1.2" height="15.5" rx=".6"/><rect x="12.4" y="9.0" width="1.2" height="22.0" rx=".6"/><rect x="14.4" y="8.1" width="1.2" height="23.9" rx=".6"/><rect x="16.4" y="9.3" width="1.2" height="21.4" rx=".6"/><rect x="18.4" y="9.2" width="1.2" height="21.5" rx=".6"/><rect x="20.4" y="5.7" width="1.2" height="28.6" rx=".6"/><rect x="22.4" y="13.4" width="1.2" height="13.2" rx=".6"/><rect x="24.4" y="18.5" width="1.2" height="3.0" rx=".6"/><rect x="26.4" y="17.2" width="1.2" height="5.6" rx=".6"/><rect x="28.4" y="4.4" width="1.2" height="31.1" rx=".6"/><rect x="30.4" y="7.6" width="1.2" height="24.7" rx=".6"/><rect x="32.4" y="6.9" width="1.2" height="26.3" rx=".6"/><rect x="34.4" y="7.5" width="1.2" height="25.0" rx=".6"/><rect x="36.4" y="12.5" width="1.2" height="15.1" rx=".6"/><rect x="38.4" y="13.2" width="1.2" height="13.6" rx=".6"/><rect x="40.4" y="9.1" width="1.2" height="21.8" rx=".6"/><rect x="42.4" y="12.9" width="1.2" height="14.1" rx=".6"/><rect x="44.4" y="8.7" width="1.2" height="22.6" rx=".6"/><rect x="46.4" y="4.8" width="1.2" height="30.4" rx=".6"/><rect x="48.4" y="10.2" width="1.2" height="19.6" rx=".6"/><rect x="50.4" y="10.5" width="1.2" height="19.1" rx=".6"/><rect x="52.4" y="17.2" width="1.2" height="5.6" rx=".6"/><rect x="54.4" y="18.5" width="1.2" height="3.0" rx=".6"/><rect x="56.4" y="18.5" width="1.2" height="3.0" rx=".6"/><rect x="58.4" y="6.8" width="1.2" height="26.3" rx=".6"/><rect x="60.4" y="8.2" width="1.2" height="23.7" rx=".6"/><rect x="62.4" y="14.9" width="1.2" height="10.3" rx=".6"/><rect x="64.4" y="6.4" width="1.2" height="27.2" rx=".6"/><rect x="66.4" y="6.1" width="1.2" height="27.8" rx=".6"/><rect x="68.4" y="9.3" width="1.2" height="21.3" rx=".6"/><rect x="70.4" y="8.3" width="1.2" height="23.4" rx=".6"/><rect x="72.4" y="10.2" width="1.2" height="19.7" rx=".6"/><rect x="74.4" y="7.8" width="1.2" height="24.4" rx=".6"/><rect x="76.4" y="13.0" width="1.2" height="14.0" rx=".6"/><rect x="78.4" y="10.9" width="1.2" height="18.2" rx=".6"/><rect x="80.4" y="15.1" width="1.2" height="9.9" rx=".6"/><rect x="82.4" y="18.5" width="1.2" height="3.0" rx=".6"/><rect x="84.4" y="10.5" width="1.2" height="19.1" rx=".6"/><rect x="86.4" y="3.7" width="1.2" height="32.6" rx=".6"/><rect x="88.4" y="8.7" width="1.2" height="22.6" rx=".6"/><rect x="90.4" y="5.2" width="1.2" height="29.5" rx=".6"/><rect x="92.4" y="6.6" width="1.2" height="26.7" rx=".6"/><rect x="94.4" y="8.5" width="1.2" height="23.0" rx=".6"/><rect x="96.4" y="16.5" width="1.2" height="7.1" rx=".6"/><rect x="98.4" y="9.7" width="1.2" height="20.5" rx=".6"/><rect x="100.4" y="8.3" width="1.2" height="23.4" rx=".6"/><rect x="102.4" y="10.2" width="1.2" height="19.5" rx=".6"/><rect x="104.4" y="4.9" width="1.2" height="30.1" rx=".6"/><rect x="106.4" y="8.3" width="1.2" height="23.4" rx=".6"/><rect x="108.4" y="11.6" width="1.2" height="16.7" rx=".6"/><rect x="110.4" y="18.5" width="1.2" height="3.0" rx=".6"/></g></svg></div></div>
+                <span class="vtime" id="vtime">0:42</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -631,6 +655,7 @@ footer{text-align:center;font-size:13px;color:#8C6A45;padding:18px}
 </main>
 <button id="music" aria-pressed="false">♫ Play the song</button>
 <audio id="song" src="song.mp3" loop preload="none"></audio>
+<audio id="vnote" src="uke-song.mp3" preload="metadata"></audio>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo"><img alt="Photo of Deba"><div class="row"><button id="lbPrev">← Prev</button><button id="lbClose">Close</button><button id="lbNext">Next →</button></div></div>
 <canvas id="fx"></canvas>
 <script>
@@ -1041,6 +1066,41 @@ $('#loop').addEventListener('click', () => {
   seq.forEach((c, i) => setTimeout(() => { setChord(c); strum(1, 1); setTimeout(() => strum(-1, 0.7), beat * 1000); setTimeout(() => strum(1, 0.85), beat * 1500); }, i * beat * 2000));
   setTimeout(() => { looping = false; $('#loop').textContent = '▶ Play all four'; }, seq.length * beat * 2000 + 600);
 });
+
+/* ---------- 9b. the voice note in the uke section ---------- */
+{
+  const vn = $('#vnote'), vb = $('#vplay'), vw = $('#vwave'), vt = $('#vtime'), vf = $('#vwave .vfill');
+  const dur = () => (isFinite(vn.duration) && vn.duration > 0 ? vn.duration : 42.1);
+  const fmt = (x) => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
+  let raf = 0;
+  const draw = () => {
+    const p = clamp(vn.currentTime / dur(), 0, 1);
+    vf.style.clipPath = `inset(0 ${(100 - p * 100).toFixed(2)}% 0 0)`;
+    vt.textContent = vn.currentTime > 0.05 ? fmt(vn.currentTime) : fmt(dur());
+    vw.setAttribute('aria-valuenow', Math.round(vn.currentTime));
+  };
+  const loop = () => { draw(); if (!vn.paused) raf = requestAnimationFrame(loop); };
+  const state = () => {
+    const on = !vn.paused;
+    vb.classList.toggle('on', on); vb.setAttribute('aria-label', on ? 'Pause the voice note' : 'Play the voice note');
+    $('#ukeband').classList.toggle('vplaying', on);
+    cancelAnimationFrame(raf); if (on) loop(); else draw();
+  };
+  const start = () => { song.pause(); film.pause(); vn.play().catch(() => {}); };
+  vb.addEventListener('click', () => { if (vn.paused) start(); else vn.pause(); });
+  vn.addEventListener('play', state); vn.addEventListener('pause', state);
+  vn.addEventListener('ended', () => { vn.currentTime = 0; state(); });
+  vn.addEventListener('loadedmetadata', draw);
+  const seek = (f) => { vn.currentTime = clamp(f, 0, 0.999) * dur(); draw(); };
+  vw.addEventListener('click', (e) => { const r = vw.getBoundingClientRect(); seek((e.clientX - r.left) / r.width); if (vn.paused) start(); });
+  vw.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); seek((vn.currentTime + (e.key === 'ArrowRight' ? 5 : -5)) / dur()); }
+    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); vb.click(); }
+  });
+  // only one thing plays at a time
+  song.addEventListener('play', () => vn.pause());
+  film.addEventListener('play', () => vn.pause());
+}
 
 /* ---------- 10. two homes, one song ---------- */
 const osp = $('#osphone');
