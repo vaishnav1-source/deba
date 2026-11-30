@@ -720,7 +720,9 @@ function pop(delay = 0) {   // the lid coming off
 /* ---------- 1. countdown ---------- */
 let peek = 0, peekT, lockTimer;
 function unlock() { clearInterval(lockTimer); show('giftStage'); burst(80); }
-if (Date.now() < UNLOCK && location.hash !== '#peek') {
+const PEEK = /peek/i.test(location.hash) || /[?&]peek\b/i.test(location.search);
+addEventListener('hashchange', () => { if (/peek/i.test(location.hash) && $('#lock').classList.contains('on')) unlock(); });
+if (Date.now() < UNLOCK && !PEEK) {
   show('lock');
   const tick = () => {
     const ms = UNLOCK - Date.now();
