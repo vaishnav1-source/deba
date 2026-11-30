@@ -106,7 +106,7 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:3px sol
 #no{position:absolute;left:50%;top:40px;translate:10% 0;white-space:nowrap}
 #noStage .card{max-width:640px;padding:26px 18px 22px}
 .clipbox{position:relative;width:100%;aspect-ratio:16/9;background:#140B0E;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--maroon)}
-.clipbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.clipbox iframe,.clipbox #noClip{position:absolute;inset:0;width:100%;height:100%;border:0}
 #noStage .row{margin-top:18px}
 
 /* ---------- cinema ---------- */
@@ -343,7 +343,7 @@ footer{text-align:center;font-size:13px;color:#8C6A45;padding:18px}
           <path d="M200 206 C 196 160 214 140 206 96" stroke="#7A1F2B" stroke-width="2.4" fill="none"/>
           <g class="bal"><path d="M206 98 C 170 70 160 30 184 14 C 196 6 206 14 206 22 C 206 14 216 6 228 14 C 252 30 242 70 206 98Z" fill="#D9394E" stroke="#2B1B17" stroke-width="3.5"/>
           <path d="M184 30 C 186 22 194 18 200 22" stroke="#FFF8EA" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
-          <text x="206" y="62" text-anchor="middle" font-family="DM Serif Display" font-size="30" fill="#FFF8EA">26</text></g>
+          <text x="206" y="59" text-anchor="middle" font-family="DM Serif Display" font-size="23" fill="#FFF8EA">Deba</text></g>
           <path d="M120 150 l7 -16 l7 16 l-7 16Z M282 138 l6 -13 l6 13 l-6 13Z M150 96 l5 -11 l5 11 l-5 11Z M258 84 l5 -11 l5 11 l-5 11Z" fill="#F2C230" stroke="#2B1B17" stroke-width="2"/>
         </g>
         <g class="box">
@@ -374,7 +374,7 @@ footer{text-align:center;font-size:13px;color:#8C6A45;padding:18px}
   </section>
   <section class="stage" id="noStage" aria-label="Wrong button">
     <div class="card"><h1>Wrong button.</h1><p class="hand" style="font-size:26px;color:var(--teal);margin:0 0 14px">I just have one question</p>
-      <div class="clipbox"><iframe id="noClip" title="Why are you gay? (interview clip)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="clipbox"><div id="noClip"></div></div>
       <div class="row"><button class="btn" id="okFine">Okay okay, show me</button><button class="btn ghost" id="noAgain">Play it again</button></div></div>
   </section>
 </div>
@@ -683,16 +683,38 @@ $('#giftBtn').addEventListener('click', () => {
   setTimeout(() => { g.classList.remove('shake'); g.classList.add('open'); pop(); chime(0.05); $('#giftText').textContent = 'Ta-da!'; $('#giftHint').textContent = '';
     const r = g.getBoundingClientRect(); sparkle(r.left + r.width / 2, r.top + r.height * 0.42, 40); burst(120); }, 520);
   setTimeout(() => $('#hey').classList.add('in'), 1700);
-  setTimeout(() => show('ask'), 5200);
+  setTimeout(() => { show('ask'); ytLoad(); }, 5200);
 });
 
 /* ---------- 3. yes plays the film; no gets a question back ---------- */
-const CLIP = 'https://www.youtube-nocookie.com/embed/6tFvOGEBt7I?start=10&end=18&autoplay=1&rel=0&playsinline=1&modestbranding=1';
-function playNo() { const f = $('#noClip'); f.src = 'about:blank'; show('noStage'); setTimeout(() => { f.src = CLIP; }, 60); }
+/* the No clip: YouTube's own player, without its timeline, playing only 0:11 to 0:17 */
+const CLIP = { id: '6tFvOGEBt7I', from: 11, to: 17 };
+let ytp = null, ytReady = false, ytWatch = 0, ytWant = false;
+function ytLoad() {
+  if (ytp) return;
+  if (window.YT && YT.Player) return ytMake();
+  if (document.getElementById('ytapi')) return;
+  window.onYouTubeIframeAPIReady = ytMake;
+  const sc = document.createElement('script'); sc.id = 'ytapi'; sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
+}
+function ytMake() {
+  if (ytp) return;
+  ytp = new YT.Player('noClip', { host: 'https://www.youtube-nocookie.com', videoId: CLIP.id, width: '100%', height: '100%',
+    playerVars: { start: CLIP.from, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, playsinline: 1, modestbranding: 1 },
+    events: { onReady: () => { ytReady = true; if (ytWant) ytPlay(); } } });
+}
+function ytPlay() {
+  ytWant = true; if (!ytReady) return;
+  ytp.seekTo(CLIP.from, true); ytp.playVideo();
+  clearInterval(ytWatch);
+  ytWatch = setInterval(() => { const t = ytp.getCurrentTime ? ytp.getCurrentTime() : 0; if (t >= CLIP.to - 0.12) { ytp.pauseVideo(); clearInterval(ytWatch); } }, 80);
+}
+function ytStop() { ytWant = false; clearInterval(ytWatch); if (ytReady) ytp.pauseVideo(); }
+function playNo() { show('noStage'); ytLoad(); ytPlay(); }
 $('#no').addEventListener('click', playNo);
-$('#noAgain').addEventListener('click', playNo);
-$('#yes').addEventListener('click', start);
-$('#okFine').addEventListener('click', () => { $('#noClip').src = 'about:blank'; start(); });
+$('#noAgain').addEventListener('click', () => { ytLoad(); ytPlay(); });
+$('#yes').addEventListener('click', () => { ytStop(); start(); });
+$('#okFine').addEventListener('click', () => { ytStop(); start(); });
 
 /* ---------- 4. the film ---------- */
 const film = $('#film'), song = $('#song');
